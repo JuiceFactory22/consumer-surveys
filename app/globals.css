@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+:root {
+  --brand: #16a34a;
+  --brand-dark: #15803d;
+}
+
+body {
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
