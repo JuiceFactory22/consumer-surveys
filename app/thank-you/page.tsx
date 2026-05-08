@@ -14,7 +14,7 @@ export default function ThankYou() {
         <ol className="flex flex-col gap-2 text-sm text-green-700">
           <li>1. Watch for a daily text reminder from us</li>
           <li>2. Visit the site and grab your 5 review links</li>
-          <li>3. Post your reviews on Google</li>
+          <li>3. Post your reviews online</li>
           <li>4. Come back and upload your screenshots</li>
           <li>5. Get paid $5!</li>
         </ol>

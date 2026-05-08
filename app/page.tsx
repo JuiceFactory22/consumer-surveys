@@ -73,11 +73,11 @@ export default function Home() {
     <div className="min-h-screen flex flex-col bg-white">
       {/* Hero */}
       <div className="bg-green-600 text-white px-6 pt-12 pb-16 text-center">
-        <div className="text-4xl font-bold mb-2">💵</div>
-        <h1 className="text-3xl font-bold leading-tight mb-3">
+        <div className="text-5xl font-bold mb-3">💵</div>
+        <h1 className="text-4xl font-bold leading-tight mb-3">
           Get Paid to Share Your Opinion
         </h1>
-        <p className="text-green-100 text-lg">
+        <p className="text-green-100 text-xl">
           Complete 5 quick reviews a day.<br />Earn <strong className="text-white">$5 every single day.</strong>
         </p>
       </div>
@@ -90,8 +90,8 @@ export default function Home() {
         <div className="flex flex-col gap-5 max-w-sm mx-auto">
           {[
             { icon: "✍️", title: "Sign Up Free", desc: "Takes less than 60 seconds" },
-            { icon: "📱", title: "Get Your Daily Links", desc: "We text you 5 businesses to review" },
-            { icon: "⭐", title: "Post Reviews", desc: "Leave honest reviews on Google" },
+            { icon: "📱", title: "Get Your Daily Links", desc: "We send you 5 local businesses to review" },
+            { icon: "⭐", title: "Post Your Reviews", desc: "Share your honest opinion online" },
             { icon: "💰", title: "Get Paid $5", desc: "Upload your screenshots, we pay you" },
           ].map((item) => (
             <div key={item.title} className="flex items-start gap-4">
@@ -124,8 +124,8 @@ export default function Home() {
 
           {step === "zip" && (
             <div className="flex flex-col gap-4">
-              <h2 className="text-2xl font-bold text-gray-900">What&apos;s your zip code?</h2>
-              <p className="text-gray-500">We&apos;ll match you with businesses near you.</p>
+              <h2 className="text-3xl font-bold text-gray-900">What&apos;s your zip code?</h2>
+              <p className="text-gray-500 text-lg">We&apos;ll match you with businesses near you.</p>
               <input
                 type="number"
                 inputMode="numeric"
@@ -142,8 +142,8 @@ export default function Home() {
 
           {step === "phone" && (
             <div className="flex flex-col gap-4">
-              <h2 className="text-2xl font-bold text-gray-900">What&apos;s your phone number?</h2>
-              <p className="text-gray-500">We&apos;ll text you your daily review links.</p>
+              <h2 className="text-3xl font-bold text-gray-900">What&apos;s your phone number?</h2>
+              <p className="text-gray-500 text-lg">We&apos;ll text you your daily review links.</p>
               <input
                 type="tel"
                 inputMode="tel"
@@ -159,8 +159,8 @@ export default function Home() {
 
           {step === "name" && (
             <div className="flex flex-col gap-4">
-              <h2 className="text-2xl font-bold text-gray-900">What&apos;s your first name?</h2>
-              <p className="text-gray-500">So we know what to call you.</p>
+              <h2 className="text-3xl font-bold text-gray-900">What&apos;s your first name?</h2>
+              <p className="text-gray-500 text-lg">So we know what to call you.</p>
               <input
                 type="text"
                 inputMode="text"

@@ -126,7 +126,7 @@ export default function PortalDashboard({ reviewer }: { reviewer: Reviewer }) {
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="font-semibold text-gray-900 truncate">{link.business_name}</div>
-                        <div className="text-xs text-green-600 font-medium">Tap to review on Google →</div>
+                        <div className="text-xs text-green-600 font-medium">Tap to leave your review →</div>
                       </div>
                     </a>
                   ))}
