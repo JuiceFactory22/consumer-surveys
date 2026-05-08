@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase";
+import { geocodeZip } from "@/lib/geocode";
 
 export async function POST(req: NextRequest) {
   const { zip, phone, name } = await req.json();
@@ -19,9 +20,18 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "This phone number is already registered" }, { status: 409 });
   }
 
+  const coords = await geocodeZip(zip);
+
   const { data, error } = await supabaseAdmin
     .from("reviewers")
-    .insert({ first_name: name, phone, zip_code: zip, status: "active" })
+    .insert({
+      first_name: name,
+      phone,
+      zip_code: zip,
+      status: "active",
+      lat: coords?.lat ?? null,
+      lng: coords?.lng ?? null,
+    })
     .select("id")
     .single();
 

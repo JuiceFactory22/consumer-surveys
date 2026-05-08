@@ -20,7 +20,7 @@ export default function Admin() {
   const [reviewers, setReviewers] = useState<Reviewer[]>([]);
   const [links, setLinks] = useState<Link[]>([]);
   const [payments, setPayments] = useState<Payment[]>([]);
-  const [newLink, setNewLink] = useState({ business_name: "", url: "" });
+  const [newLink, setNewLink] = useState({ business_name: "", url: "", zip_code: "" });
   const [actionLoading, setActionLoading] = useState<string | null>(null);
   const [selectedScreenshots, setSelectedScreenshots] = useState<string[] | null>(null);
 
@@ -111,7 +111,7 @@ export default function Admin() {
       headers: { ...headers, "Content-Type": "application/json" },
       body: JSON.stringify(newLink),
     });
-    if (res.ok) { setNewLink({ business_name: "", url: "" }); await loadLinks(); }
+    if (res.ok) { setNewLink({ business_name: "", url: "", zip_code: "" }); await loadLinks(); }
   }
 
   async function handleToggleLink(id: string, active: boolean) {
@@ -291,9 +291,16 @@ export default function Admin() {
                 />
                 <input
                   type="url"
-                  placeholder="Google review URL"
+                  placeholder="Review URL"
                   value={newLink.url}
                   onChange={(e) => setNewLink({ ...newLink, url: e.target.value })}
+                  className="border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-green-500"
+                />
+                <input
+                  type="text"
+                  placeholder="Business zip code (for location matching)"
+                  value={newLink.zip_code}
+                  onChange={(e) => setNewLink({ ...newLink, zip_code: e.target.value })}
                   className="border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-green-500"
                 />
                 <button

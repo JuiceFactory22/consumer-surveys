@@ -5,6 +5,8 @@ create table reviewers (
   first_name text not null,
   phone text not null unique,
   zip_code text not null,
+  lat double precision,
+  lng double precision,
   status text default 'active' check (status in ('active', 'paid', 'suspended')),
   created_at timestamptz default now()
 );
@@ -13,6 +15,9 @@ create table review_links (
   id uuid default gen_random_uuid() primary key,
   business_name text not null,
   url text not null,
+  zip_code text,
+  lat double precision,
+  lng double precision,
   active boolean default true,
   created_at timestamptz default now()
 );

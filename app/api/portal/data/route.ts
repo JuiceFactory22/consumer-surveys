@@ -1,11 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase";
+import { distanceMiles } from "@/lib/geocode";
 
 export async function GET(req: NextRequest) {
   const reviewerId = req.nextUrl.searchParams.get("reviewerId");
   if (!reviewerId) return NextResponse.json({ error: "Missing reviewerId" }, { status: 400 });
 
   const today = new Date().toISOString().split("T")[0];
+
+  // Get reviewer location
+  const { data: reviewer } = await supabaseAdmin
+    .from("reviewers")
+    .select("lat, lng")
+    .eq("id", reviewerId)
+    .single();
 
   // Get today's submission if any
   const { data: todaySubmission } = await supabaseAdmin
@@ -16,17 +24,25 @@ export async function GET(req: NextRequest) {
     .lte("created_at", `${today}T23:59:59`)
     .maybeSingle();
 
-  // Get active review links — pick 5 unique ones per reviewer per day using a seeded shuffle
+  // Get active review links
   const { data: allLinks } = await supabaseAdmin
     .from("review_links")
-    .select("id, url, business_name")
+    .select("id, url, business_name, lat, lng")
     .eq("active", true);
 
   const pool = allLinks || [];
-  // Seed based on reviewerId + today so the same reviewer gets the same 5 links all day,
-  // but different reviewers get different links
+
+  // Filter to links within 500 miles of reviewer (skip filter if no location data)
+  const nearby = reviewer?.lat && reviewer?.lng
+    ? pool.filter((link) => {
+        if (!link.lat || !link.lng) return true; // include links with no location set
+        return distanceMiles(reviewer.lat, reviewer.lng, link.lat, link.lng) <= 500;
+      })
+    : pool;
+
+  // Seeded shuffle — same reviewer gets same 5 links all day, different from other reviewers
   const seed = [...`${reviewerId}${today}`].reduce((acc, c) => acc + c.charCodeAt(0), 0);
-  const shuffled = [...pool].sort((a, b) => {
+  const shuffled = [...nearby].sort((a, b) => {
     const ha = Math.sin(seed + a.id.charCodeAt(0)) * 10000;
     const hb = Math.sin(seed + b.id.charCodeAt(0)) * 10000;
     return (ha - Math.floor(ha)) - (hb - Math.floor(hb));

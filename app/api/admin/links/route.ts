@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase";
 import { isAdmin } from "@/lib/adminAuth";
+import { geocodeZip } from "@/lib/geocode";
 
 export async function GET(req: NextRequest) {
   if (!isAdmin(req)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -17,12 +18,21 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   if (!isAdmin(req)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  const { business_name, url } = await req.json();
+  const { business_name, url, zip_code } = await req.json();
   if (!business_name || !url) return NextResponse.json({ error: "Missing fields" }, { status: 400 });
+
+  const coords = zip_code ? await geocodeZip(zip_code) : null;
 
   const { error } = await supabaseAdmin
     .from("review_links")
-    .insert({ business_name, url, active: true });
+    .insert({
+      business_name,
+      url,
+      active: true,
+      zip_code: zip_code || null,
+      lat: coords?.lat ?? null,
+      lng: coords?.lng ?? null,
+    });
 
   if (error) return NextResponse.json({ error: "Failed to add" }, { status: 500 });
   return NextResponse.json({ ok: true });
